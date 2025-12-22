@@ -7,6 +7,22 @@
   <script src="/_sdk/element_sdk.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    /* Force emoji rendering with color support */
+    body, html, * {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    }
+    
+    /* Ensure emojis render as colorful graphics, not text */
+    .emoji {
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", "EmojiSymbols", sans-serif;
+      font-style: normal;
+      font-weight: normal;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+  <style>
     body {
       box-sizing: border-box;
     }
@@ -103,6 +119,12 @@
       text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
     }
     
+    @media (max-width: 640px) {
+      .damage-number {
+        font-size: 1.5rem;
+      }
+    }
+    
     .glass-effect {
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(10px);
@@ -141,265 +163,430 @@
  </head>
  <body class="h-full">
   <div id="app" class="h-full w-full overflow-auto"><!-- Character Selection Screen -->
-   <div id="characterSelection" class="min-h-full w-full flex flex-col items-center justify-center p-6">
-    <h1 class="text-6xl font-black mb-4 drop-shadow-lg">🧮 Math Battle Arena</h1>
-    <p class="text-xl opacity-80 mb-8">Pilih Hero &amp; Taklukkan Semua Level!</p><!-- Player Selection -->
-    <div class="glass-effect rounded-2xl p-6 max-w-5xl w-full">
-     <h2 class="text-3xl font-bold mb-6 text-center">👤 Pilih Hero Anda</h2>
-     <div class="grid grid-cols-1 md:grid-cols-4 gap-4"><button class="character-select-btn glass-effect rounded-xl p-6 transition-all transform hover:scale-105 active:scale-95" data-character="wizard">
-       <div class="text-6xl mb-3">
+   <div id="characterSelection" class="min-h-full w-full flex flex-col items-center justify-center p-3 sm:p-6">
+    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black mb-3 sm:mb-4 drop-shadow-lg text-center emoji">⚔️ Math Battle Arena</h1>
+    <p class="text-sm sm:text-lg md:text-xl opacity-80 mb-4 sm:mb-8 text-center px-2">Pilih Hero &amp; Taklukkan Semua Level!</p><!-- Player Selection -->
+    <div class="glass-effect rounded-2xl p-3 sm:p-6 max-w-5xl w-full mb-4 sm:mb-8">
+     <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6 text-center">👤 Pilih Hero Anda</h2>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4"><button class="character-select-btn glass-effect rounded-xl p-3 sm:p-6 transition-all transform active:scale-95" data-character="wizard">
+       <div class="text-4xl sm:text-6xl mb-2 sm:mb-3 emoji">
         🧙‍♂️
        </div>
-       <div class="font-bold text-xl mb-2">
+       <div class="font-bold text-base sm:text-xl mb-1 sm:mb-2">
         Wizard
        </div>
-       <div class="text-sm opacity-70 mb-3">
+       <div class="text-xs sm:text-sm opacity-70 mb-2 sm:mb-3 hidden sm:block">
         Master Matematika
        </div>
-       <div class="text-xs text-left space-y-1">
-        <div>
+       <div class="text-xs text-left space-y-0.5 sm:space-y-1">
+        <div class="emoji">
          ⚡ Lightning (×2-3)
         </div>
-        <div>
+        <div class="emoji">
          🔮 Crystal (×4-6)
         </div>
-        <div>
+        <div class="emoji">
          ✨ Mega (×7-9)
         </div>
-        <div>
+        <div class="emoji">
          💫 Heal (×2-3)
         </div>
-       </div></button> <button class="character-select-btn glass-effect rounded-xl p-6 transition-all transform hover:scale-105 active:scale-95" data-character="knight">
-       <div class="text-6xl mb-3">
+       </div></button> <button class="character-select-btn glass-effect rounded-xl p-3 sm:p-6 transition-all transform active:scale-95" data-character="knight">
+       <div class="text-4xl sm:text-6xl mb-2 sm:mb-3 emoji">
         ⚔️
        </div>
-       <div class="font-bold text-xl mb-2">
+       <div class="font-bold text-base sm:text-xl mb-1 sm:mb-2">
         Knight
        </div>
-       <div class="text-sm opacity-70 mb-3">
+       <div class="text-xs sm:text-sm opacity-70 mb-2 sm:mb-3 hidden sm:block">
         Prajurit Perhitungan
        </div>
-       <div class="text-xs text-left space-y-1">
-        <div>
+       <div class="text-xs text-left space-y-0.5 sm:space-y-1">
+        <div class="emoji">
          🗡️ Sword (×2-4)
         </div>
-        <div>
+        <div class="emoji">
          🛡️ Shield (×4-6)
         </div>
-        <div>
+        <div class="emoji">
          ⚔️ Power (×7-9)
         </div>
-        <div>
+        <div class="emoji">
          💚 Heal (×2-3)
         </div>
-       </div></button> <button class="character-select-btn glass-effect rounded-xl p-6 transition-all transform hover:scale-105 active:scale-95" data-character="ninja">
-       <div class="text-6xl mb-3">
+       </div></button> <button class="character-select-btn glass-effect rounded-xl p-3 sm:p-6 transition-all transform active:scale-95" data-character="ninja">
+       <div class="text-4xl sm:text-6xl mb-2 sm:mb-3 emoji">
         🥷
        </div>
-       <div class="font-bold text-xl mb-2">
+       <div class="font-bold text-base sm:text-xl mb-1 sm:mb-2">
         Ninja
        </div>
-       <div class="text-sm opacity-70 mb-3">
+       <div class="text-xs sm:text-sm opacity-70 mb-2 sm:mb-3 hidden sm:block">
         Pembunuh Angka
        </div>
-       <div class="text-xs text-left space-y-1">
-        <div>
+       <div class="text-xs text-left space-y-0.5 sm:space-y-1">
+        <div class="emoji">
          🌟 Shuriken (×2-3)
         </div>
-        <div>
+        <div class="emoji">
          ⚡ Shadow (×4-6)
         </div>
-        <div>
-         💨 Combo (×7-9)
+        <div class="emoji">
+         🥷 Combo (×7-9)
         </div>
-        <div>
+        <div class="emoji">
          🍃 Heal (×2-3)
         </div>
-       </div></button> <button class="character-select-btn glass-effect rounded-xl p-6 transition-all transform hover:scale-105 active:scale-95" data-character="robot">
-       <div class="text-6xl mb-3">
+       </div></button> <button class="character-select-btn glass-effect rounded-xl p-3 sm:p-6 transition-all transform active:scale-95" data-character="robot">
+       <div class="text-4xl sm:text-6xl mb-2 sm:mb-3 emoji">
         🤖
        </div>
-       <div class="font-bold text-xl mb-2">
+       <div class="font-bold text-base sm:text-xl mb-1 sm:mb-2">
         Robot
        </div>
-       <div class="text-sm opacity-70 mb-3">
+       <div class="text-xs sm:text-sm opacity-70 mb-2 sm:mb-3 hidden sm:block">
         Mesin Kalkulator
        </div>
-       <div class="text-xs text-left space-y-1">
-        <div>
-         🔧 Laser (×2-4)
+       <div class="text-xs text-left space-y-0.5 sm:space-y-1">
+        <div class="emoji">
+         🔫 Laser (×2-4)
         </div>
-        <div>
-         ⚙️ Rocket (×5-7)
+        <div class="emoji">
+         🚀 Rocket (×5-7)
         </div>
-        <div>
+        <div class="emoji">
          💥 Cannon (×7-9)
         </div>
-        <div>
+        <div class="emoji">
          🔋 Heal (×2-3)
         </div>
        </div></button>
      </div>
-    </div><button id="startBattleBtn" class="mt-8 px-12 py-5 rounded-xl text-2xl font-bold transition-all transform hover:scale-105 active:scale-95 pulse-glow opacity-50 cursor-not-allowed" disabled> ⚔️ Mulai Level 1! </button>
+    </div><!-- Enemy Preview -->
+    <div class="glass-effect rounded-2xl p-3 sm:p-6 max-w-5xl w-full">
+     <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6 text-center">👹 10 Level Musuh</h2>
+     <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-4">
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        🐉
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 1
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Dragon Boss
+       </div>
+       <div class="text-xs mt-1">
+        HP: 120
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        🧙
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 2
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Dark Wizard
+       </div>
+       <div class="text-xs mt-1">
+        HP: 150
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        🗿
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 3
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Stone Golem
+       </div>
+       <div class="text-xs mt-1">
+        HP: 200
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        👹
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 4
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Demon King
+       </div>
+       <div class="text-xs mt-1">
+        HP: 180
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        👻
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 5
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Phantom Ghost
+       </div>
+       <div class="text-xs mt-1">
+        HP: 140
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        🧊
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 6
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Ice Titan
+       </div>
+       <div class="text-xs mt-1">
+        HP: 250
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        🔥
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 7
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Fire Phoenix
+       </div>
+       <div class="text-xs mt-1">
+        HP: 220
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        🐺
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 8
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Shadow Beast
+       </div>
+       <div class="text-xs mt-1">
+        HP: 280
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        ⚡
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 9
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Thunder God
+       </div>
+       <div class="text-xs mt-1">
+        HP: 300
+       </div>
+      </div>
+      <div class="glass-effect rounded-xl p-2 sm:p-4 text-center">
+       <div class="text-3xl sm:text-5xl mb-1 sm:mb-2 emoji">
+        💀
+       </div>
+       <div class="font-bold text-xs sm:text-sm">
+        Level 10
+       </div>
+       <div class="text-xs opacity-70 hidden sm:block">
+        Final Boss
+       </div>
+       <div class="text-xs mt-1">
+        HP: 400
+       </div>
+      </div>
+     </div>
+    </div><button id="startBattleBtn" class="mt-4 sm:mt-8 px-8 sm:px-12 py-4 sm:py-5 rounded-xl text-lg sm:text-2xl font-bold transition-all transform active:scale-95 pulse-glow opacity-50 cursor-not-allowed" disabled> ⚔️ Mulai Level 1! </button> <!-- Mathnology Footer -->
+    <div class="w-full text-center py-6 mt-6 opacity-70">
+     <div class="text-2xl sm:text-3xl md:text-4xl font-black" style="letter-spacing: 2px;">
+      MATHNOLOGY
+     </div>
+    </div>
    </div>
-   <div id="battleScreen" class="hidden min-h-full w-full flex flex-col items-center justify-center p-6"><!-- Title -->
-    <div class="mb-6 text-center">
-     <h1 id="gameTitle" class="text-6xl font-black mb-2 drop-shadow-lg">🧮 Math Battle Arena</h1>
-     <div class="text-lg opacity-80">
+   <div id="battleScreen" class="hidden min-h-full w-full flex flex-col items-center justify-center p-2 sm:p-6"><!-- Title -->
+    <div class="mb-3 sm:mb-6 text-center">
+     <h1 id="gameTitle" class="text-3xl sm:text-5xl md:text-6xl font-black mb-1 sm:mb-2 drop-shadow-lg emoji">🧮 Math Battle Arena</h1>
+     <div class="text-xs sm:text-base md:text-lg opacity-80 hidden sm:block">
       Jawab soal perkalian untuk menyerang!
      </div>
-     <div class="flex justify-center items-center gap-4 mt-3">
-      <div id="levelDisplay" class="text-3xl font-black px-6 py-2 glass-effect rounded-full">
+     <div class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 mt-2 sm:mt-3">
+      <div id="levelDisplay" class="text-xl sm:text-2xl md:text-3xl font-black px-4 sm:px-6 py-1 sm:py-2 glass-effect rounded-full">
        Level 1
       </div>
-      <div id="totalScoreDisplay" class="text-2xl font-bold px-5 py-2 glass-effect rounded-full">
+      <div id="totalScoreDisplay" class="text-base sm:text-xl md:text-2xl font-bold px-3 sm:px-5 py-1 sm:py-2 glass-effect rounded-full emoji">
        🌟 Skor: 0
       </div>
      </div>
     </div><!-- Status Message -->
-    <div id="gameStatus" class="text-2xl font-bold mb-6 text-center min-h-[3rem] flex items-center justify-center"><span id="statusText">⚔️ Pilih serangan!</span>
+    <div id="gameStatus" class="text-base sm:text-xl md:text-2xl font-bold mb-3 sm:mb-6 text-center min-h-[2rem] flex items-center justify-center px-2"><span id="statusText" class="emoji">⚔️ Pilih serangan!</span>
     </div><!-- Combat Area -->
-    <div class="w-full max-w-6xl flex justify-between items-center gap-4 mb-8 relative"><!-- Player Side -->
+    <div class="w-full max-w-6xl flex flex-row justify-between items-center gap-3 sm:gap-4 mb-4 sm:mb-8 relative"><!-- Player Side -->
      <div class="flex-1 flex flex-col items-center">
-      <div class="relative mb-4">
-       <div id="playerCharacter" class="text-9xl relative">
+      <div class="relative mb-2 sm:mb-4">
+       <div id="playerCharacter" class="text-5xl sm:text-8xl md:text-9xl relative emoji">
         🧙‍♂️
        </div>
        <div id="playerDamageContainer" class="absolute inset-0"></div>
       </div>
-      <div class="glass-effect rounded-2xl p-6 w-full max-w-sm">
-       <h2 id="playerName" class="text-3xl font-bold mb-3 text-center">Math Warrior</h2><!-- HP Bar -->
-       <div class="mb-3">
-        <div class="flex justify-between text-sm mb-1"><span class="font-semibold">❤️ HP</span> <span id="playerHealth" class="font-bold">100/100</span>
+      <div class="glass-effect rounded-2xl p-2 sm:p-6 w-full max-w-[180px] sm:max-w-sm">
+       <h2 id="playerName" class="text-base sm:text-2xl md:text-3xl font-bold mb-2 sm:mb-3 text-center">Math Warrior</h2><!-- HP Bar -->
+       <div class="mb-2 sm:mb-3">
+        <div class="flex justify-between text-xs sm:text-sm mb-1"><span class="font-semibold emoji">❤️ HP</span> <span id="playerHealth" class="font-bold">100/100</span>
         </div>
-        <div class="h-6 rounded-full overflow-hidden" style="background: rgba(0,0,0,0.3);">
+        <div class="h-3 sm:h-6 rounded-full overflow-hidden" style="background: rgba(0,0,0,0.3);">
          <div id="playerHealthBar" class="health-bar h-full rounded-full"></div>
         </div>
        </div><!-- Stats -->
-       <div class="flex justify-around text-center text-sm border-t pt-3" style="border-color: rgba(255,255,255,0.2);">
+       <div class="flex justify-around text-center text-xs sm:text-sm border-t pt-2 sm:pt-3" style="border-color: rgba(255,255,255,0.2);">
         <div>
-         <div class="font-bold text-lg" id="correctAnswers">
+         <div class="font-bold text-sm sm:text-lg" id="correctAnswers">
           0
          </div>
-         <div class="opacity-70">
+         <div class="opacity-70 text-xs hidden sm:block emoji">
           Benar ✅
          </div>
+         <div class="opacity-70 text-xs sm:hidden emoji">
+          ✅
+         </div>
         </div>
         <div>
-         <div class="font-bold text-lg" id="wrongAnswers">
+         <div class="font-bold text-sm sm:text-lg" id="wrongAnswers">
           0
          </div>
-         <div class="opacity-70">
+         <div class="opacity-70 text-xs hidden sm:block emoji">
           Salah ❌
          </div>
+         <div class="opacity-70 text-xs sm:hidden emoji">
+          ❌
+         </div>
         </div>
         <div>
-         <div class="font-bold text-lg" id="winsCount">
+         <div class="font-bold text-sm sm:text-lg" id="winsCount">
           0
          </div>
-         <div class="opacity-70">
+         <div class="opacity-70 text-xs hidden sm:block emoji">
           Menang 🏆
+         </div>
+         <div class="opacity-70 text-xs sm:hidden emoji">
+          🏆
          </div>
         </div>
        </div>
       </div>
      </div><!-- VS Badge with Effects -->
      <div class="flex flex-col items-center">
-      <div class="glass-effect rounded-full p-6 mb-4 pulse-glow">
-       <div class="text-4xl font-black">
+      <div class="glass-effect rounded-full p-2 sm:p-6 mb-2 sm:mb-4 pulse-glow">
+       <div class="text-xl sm:text-3xl md:text-4xl font-black emoji">
         ✖️
        </div>
       </div>
-      <div class="text-3xl font-black">
+      <div class="text-lg sm:text-3xl font-black">
        VS
       </div>
      </div><!-- Enemy Side -->
      <div class="flex-1 flex flex-col items-center">
-      <div class="relative mb-4">
-       <div id="enemyCharacter" class="text-9xl relative">
-        🐲
+      <div class="relative mb-2 sm:mb-4">
+       <div id="enemyCharacter" class="text-5xl sm:text-8xl md:text-9xl relative emoji">
+        🐉
        </div>
        <div id="enemyDamageContainer" class="absolute inset-0"></div>
       </div>
-      <div class="glass-effect rounded-2xl p-6 w-full max-w-sm">
-       <div class="flex items-center justify-center gap-2 mb-3">
-        <h2 id="enemyName" class="text-3xl font-bold text-center">Dragon Boss</h2><span id="enemyLevelBadge" class="text-lg font-bold px-3 py-1 rounded-full" style="background: rgba(255,100,100,0.3);">Lv.1</span>
+      <div class="glass-effect rounded-2xl p-2 sm:p-6 w-full max-w-[180px] sm:max-w-sm">
+       <div class="flex flex-col items-center justify-center gap-1 sm:gap-2 mb-2 sm:mb-3">
+        <h2 id="enemyName" class="text-base sm:text-2xl md:text-3xl font-bold text-center">Dragon Boss</h2><span id="enemyLevelBadge" class="text-xs sm:text-base md:text-lg font-bold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full" style="background: rgba(255,100,100,0.3);">Lv.1</span>
        </div><!-- HP Bar -->
-       <div class="mb-3">
-        <div class="flex justify-between text-sm mb-1"><span class="font-semibold">❤️ HP</span> <span id="enemyHealth" class="font-bold">150/150</span>
+       <div class="mb-2 sm:mb-3">
+        <div class="flex justify-between text-xs sm:text-sm mb-1"><span class="font-semibold emoji">❤️ HP</span> <span id="enemyHealth" class="font-bold">150/150</span>
         </div>
-        <div class="h-6 rounded-full overflow-hidden" style="background: rgba(0,0,0,0.3);">
+        <div class="h-3 sm:h-6 rounded-full overflow-hidden" style="background: rgba(0,0,0,0.3);">
          <div id="enemyHealthBar" class="health-bar h-full rounded-full"></div>
         </div>
        </div><!-- Enemy Stats -->
-       <div class="text-center text-sm pt-3 border-t space-y-1" style="border-color: rgba(255,255,255,0.2);">
-        <div id="enemyStatus" class="font-semibold text-base">
+       <div class="text-center text-xs sm:text-sm pt-2 sm:pt-3 border-t space-y-1" style="border-color: rgba(255,255,255,0.2);">
+        <div id="enemyStatus" class="font-semibold text-xs sm:text-base emoji">
          ⚔️ Attack: 15-25
         </div>
-        <div id="enemySpecial" class="text-xs opacity-70">
+        <div id="enemySpecial" class="text-xs opacity-70 hidden sm:block">
          Rage meningkat saat terluka
         </div>
        </div>
       </div>
      </div>
     </div><!-- Action Buttons -->
-    <div id="actionButtons" class="flex flex-wrap justify-center gap-3 mb-6"><button id="skill1Btn" class="relative px-6 py-4 rounded-xl text-lg font-bold transition-all transform hover:scale-105 active:scale-95 hover:shadow-lg min-w-[160px]"> ⚔️ Skill 1 
+    <div id="actionButtons" class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 sm:gap-3 mb-3 sm:mb-6 w-full max-w-4xl px-2"><button id="skill1Btn" class="relative px-3 sm:px-6 py-3 sm:py-4 rounded-xl text-sm sm:text-base md:text-lg font-bold transition-all transform active:scale-95 hover:shadow-lg emoji"> ⚔️ Skill 1 
       <div class="text-xs opacity-70">
        ×2-3 (Mudah)
-      </div></button> <button id="skill2Btn" class="relative px-6 py-4 rounded-xl text-lg font-bold transition-all transform hover:scale-105 active:scale-95 hover:shadow-lg min-w-[160px]"> 💥 Skill 2 
+      </div></button> <button id="skill2Btn" class="relative px-3 sm:px-6 py-3 sm:py-4 rounded-xl text-sm sm:text-base md:text-lg font-bold transition-all transform active:scale-95 hover:shadow-lg emoji"> 💥 Skill 2 
       <div class="text-xs opacity-70">
        ×4-6 (Sedang)
-      </div></button> <button id="skill3Btn" class="relative px-6 py-4 rounded-xl text-lg font-bold transition-all transform hover:scale-105 active:scale-95 hover:shadow-lg min-w-[160px]"> 🔥 Skill 3 
+      </div></button> <button id="skill3Btn" class="relative px-3 sm:px-6 py-3 sm:py-4 rounded-xl text-sm sm:text-base md:text-lg font-bold transition-all transform active:scale-95 hover:shadow-lg emoji"> 🔥 Skill 3 
       <div class="text-xs opacity-70">
        ×7-9 (Sulit)
-      </div></button> <button id="healBtn" class="relative px-6 py-4 rounded-xl text-lg font-bold transition-all transform hover:scale-105 active:scale-95 hover:shadow-lg min-w-[160px]"> 💚 Heal 
+      </div></button> <button id="healBtn" class="relative px-3 sm:px-6 py-3 sm:py-4 rounded-xl text-sm sm:text-base md:text-lg font-bold transition-all transform active:scale-95 hover:shadow-lg emoji"> 💚 Heal 
       <div class="text-xs opacity-70">
        ×2-3 (Mudah)
       </div></button>
-    </div><button id="backToMenuBtn" class="mb-6 px-6 py-3 rounded-xl text-lg font-bold transition-all transform hover:scale-105 active:scale-95 opacity-70"> ← Kembali ke Menu </button> <!-- Battle Log -->
-    <div class="w-full max-w-6xl glass-effect rounded-2xl p-5 mb-4">
-     <div class="flex justify-between items-center mb-3">
-      <h3 class="text-xl font-bold">📜 Battle Log</h3><button id="clearLogBtn" class="text-sm px-3 py-1 rounded-lg opacity-70 hover:opacity-100 transition-opacity">Clear</button>
+    </div><button id="backToMenuBtn" class="mb-3 sm:mb-6 px-4 sm:px-6 py-2 sm:py-3 rounded-xl text-sm sm:text-base md:text-lg font-bold transition-all transform active:scale-95 opacity-70"> ← Kembali ke Menu </button> <!-- Battle Log -->
+    <div class="w-full max-w-6xl glass-effect rounded-2xl p-3 sm:p-5 mb-4">
+     <div class="flex justify-between items-center mb-2 sm:mb-3">
+      <h3 class="text-base sm:text-lg md:text-xl font-bold emoji">📜 Battle Log</h3><button id="clearLogBtn" class="text-xs sm:text-sm px-2 sm:px-3 py-1 rounded-lg opacity-70 hover:opacity-100 transition-opacity">Clear</button>
      </div>
-     <div id="battleLog" class="h-32 overflow-y-auto text-sm space-y-1 font-mono"></div>
+     <div id="battleLog" class="h-24 sm:h-32 overflow-y-auto text-xs sm:text-sm space-y-1 font-mono"></div>
+    </div><!-- Mathnology Footer -->
+    <div class="w-full text-center py-4 opacity-70">
+     <div class="text-2xl sm:text-3xl md:text-4xl font-black" style="letter-spacing: 2px;">
+      MATHNOLOGY
+     </div>
     </div><!-- Game Over Screen -->
     <div id="gameOverScreen" class="hidden">
-     <div class="glass-effect rounded-2xl p-8 text-center">
-      <div id="gameOverTitle" class="text-5xl font-black mb-4">
+     <div class="glass-effect rounded-2xl p-4 sm:p-8 text-center">
+      <div id="gameOverTitle" class="text-3xl sm:text-4xl md:text-5xl font-black mb-3 sm:mb-4 emoji">
        🏆 VICTORY!
       </div>
-      <div id="gameOverMessage" class="text-2xl font-bold mb-4"></div>
-      <div id="gameOverStats" class="text-lg mb-6 space-y-2"></div>
-      <div class="flex gap-3 justify-center"><button id="nextLevelBtn" class="px-10 py-4 rounded-xl text-xl font-bold transition-all transform hover:scale-105 active:scale-95 pulse-glow"> ⬆️ Level Berikutnya </button> <button id="restartBtn" class="px-10 py-4 rounded-xl text-xl font-bold transition-all transform hover:scale-105 active:scale-95 opacity-70"> 🔄 Ulang Level </button>
+      <div id="gameOverMessage" class="text-lg sm:text-xl md:text-2xl font-bold mb-3 sm:mb-4"></div>
+      <div id="gameOverStats" class="text-sm sm:text-base md:text-lg mb-4 sm:mb-6 space-y-2"></div>
+      <div class="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center"><button id="nextLevelBtn" class="px-6 sm:px-10 py-3 sm:py-4 rounded-xl text-base sm:text-lg md:text-xl font-bold transition-all transform active:scale-95 pulse-glow emoji"> ⬆️ Level Berikutnya </button> <button id="restartBtn" class="px-6 sm:px-10 py-3 sm:py-4 rounded-xl text-base sm:text-lg md:text-xl font-bold transition-all transform active:scale-95 opacity-70 emoji"> 🔄 Ulang Level </button>
       </div>
      </div>
     </div>
    </div>
   </div><!-- Math Question Modal -->
   <div id="mathModal" class="math-modal hidden">
-   <div class="glass-effect rounded-2xl p-8 max-w-md w-full mx-4 slide-in">
-    <div class="text-center mb-6">
-     <div id="mathAttackType" class="text-2xl font-bold mb-2">
+   <div class="glass-effect rounded-3xl p-6 sm:p-10 max-w-2xl w-full mx-4 sm:mx-6 slide-in shadow-2xl border-4" style="border-color: rgba(255,255,255,0.3);">
+    <div class="text-center mb-6 sm:mb-8">
+     <div id="mathAttackType" class="text-2xl sm:text-3xl md:text-4xl font-black mb-3 drop-shadow-lg emoji">
       ⚔️ Quick Attack
      </div>
-     <div id="difficultyLevel" class="text-lg opacity-80 font-bold mb-2"></div>
-     <div class="text-lg opacity-80">
-      Jawab soal perkalian!
+     <div id="difficultyLevel" class="text-base sm:text-xl md:text-2xl opacity-90 font-bold mb-2 px-4 py-2 rounded-full inline-block" style="background: rgba(255,255,255,0.1);"></div>
+    </div>
+    <div class="text-center mb-4 sm:mb-8 p-4 sm:p-12 rounded-3xl relative overflow-hidden" style="background: linear-gradient(135deg, rgba(108, 92, 231, 0.15), rgba(0, 184, 148, 0.15)); border: 4px solid rgba(255,255,255,0.3); box-shadow: 0 20px 60px rgba(0,0,0,0.3);">
+     <div class="absolute inset-0 opacity-10" style="background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3), transparent);"></div>
+     <div class="relative z-10">
+      <div class="text-base sm:text-2xl md:text-3xl font-black mb-3 sm:mb-6 opacity-90" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">
+       💯 HITUNG HASILNYA
+      </div>
+      <div id="mathQuestion" class="text-6xl sm:text-8xl md:text-9xl font-black mb-3 sm:mb-6 drop-shadow-2xl emoji leading-tight" style="text-shadow: 0 0 40px rgba(255,255,255,0.5), 0 0 80px rgba(108, 92, 231, 0.3); letter-spacing: 0.05em;">
+       5 × 7 = ?
+      </div>
+      <div id="mathTimer" class="text-xl sm:text-3xl md:text-4xl font-black px-6 sm:px-8 py-3 sm:py-4 rounded-full inline-block pulse-glow emoji" style="background: linear-gradient(135deg, rgba(255,100,100,0.4), rgba(255,150,50,0.4)); border: 3px solid rgba(255,255,255,0.4); box-shadow: 0 10px 30px rgba(255,100,100,0.4);">
+       ⏱️ 10 detik
+      </div>
      </div>
     </div>
-    <div class="text-center mb-6">
-     <div id="mathQuestion" class="text-6xl font-black mb-4">
-      5 × 7 = ?
-     </div>
-     <div id="mathTimer" class="text-2xl font-bold opacity-70">
-      ⏱️ 10 detik
-     </div>
+    <div id="mathChoices" class="grid grid-cols-1 gap-3 sm:gap-4 mb-6"><!-- Choices will be inserted here -->
     </div>
-    <form id="mathForm"><label for="mathAnswer" class="block text-sm font-semibold mb-2">Jawaban Anda:</label> <input type="number" id="mathAnswer" class="w-full px-6 py-4 rounded-xl text-2xl font-bold text-center focus:outline-none focus:ring-4" placeholder="?" autocomplete="off">
-     <div id="mathFeedback" class="mt-4 text-center text-lg font-bold min-h-[2rem]"></div>
-     <div class="flex gap-3 mt-6"><button type="submit" id="submitAnswerBtn" class="flex-1 px-6 py-4 rounded-xl text-xl font-bold transition-all transform hover:scale-105 active:scale-95"> ✓ Jawab </button> <button type="button" id="skipBtn" class="px-6 py-4 rounded-xl text-xl font-bold transition-all transform hover:scale-105 active:scale-95 opacity-70"> ⏭️ Skip </button>
-     </div>
-    </form>
+    <div id="mathFeedback" class="text-center text-xl sm:text-2xl font-black min-h-[2.5rem] mb-4"></div><button type="button" id="skipBtn" class="w-full px-6 sm:px-8 py-4 sm:py-5 rounded-2xl text-lg sm:text-xl md:text-2xl font-bold transition-all transform active:scale-95 opacity-70 hover:opacity-90 emoji"> ⏭️ Skip Soal Ini </button>
    </div>
   </div>
   <script>
@@ -444,7 +631,7 @@
         skills: [
           { name: "🌟 Shuriken", multipliers: [2, 3], damage: [12, 22], difficulty: "Mudah" },
           { name: "⚡ Shadow Strike", multipliers: [4, 5, 6], damage: [30, 45], difficulty: "Sedang" },
-          { name: "💨 Ultimate Combo", multipliers: [7, 8, 9], damage: [50, 70], difficulty: "Sulit" },
+          { name: "🥷 Ultimate Combo", multipliers: [7, 8, 9], damage: [50, 70], difficulty: "Sulit" },
           { name: "🍃 Meditate", multipliers: [2, 3], damage: [0, 0], heal: [20, 30], difficulty: "Mudah" }
         ]
       },
@@ -453,8 +640,8 @@
         emoji: "🤖",
         hp: 110,
         skills: [
-          { name: "🔧 Laser Shot", multipliers: [2, 3, 4], damage: [20, 30], difficulty: "Mudah" },
-          { name: "⚙️ Rocket Punch", multipliers: [5, 6, 7], damage: [35, 50], difficulty: "Sedang" },
+          { name: "🔫 Laser Shot", multipliers: [2, 3, 4], damage: [20, 30], difficulty: "Mudah" },
+          { name: "🚀 Rocket Punch", multipliers: [5, 6, 7], damage: [35, 50], difficulty: "Sedang" },
           { name: "💥 Mega Cannon", multipliers: [7, 8, 9], damage: [55, 80], difficulty: "Sulit" },
           { name: "🔋 Recharge", multipliers: [2, 3], damage: [0, 0], heal: [28, 38], difficulty: "Mudah" }
         ]
@@ -463,14 +650,14 @@
 
     // Enemy Levels - Each level has different enemies
     const enemyLevels = [
-      { level: 1, name: "Dragon Boss", emoji: "🐲", hp: 120, minDmg: 12, maxDmg: 20, special: "Rage meningkat saat terluka" },
-      { level: 2, name: "Dark Wizard", emoji: "🧙‍♀️", hp: 150, minDmg: 15, maxDmg: 25, special: "Serangan sihir kuat" },
+      { level: 1, name: "Dragon Boss", emoji: "🐉", hp: 120, minDmg: 12, maxDmg: 20, special: "Rage meningkat saat terluka" },
+      { level: 2, name: "Dark Wizard", emoji: "🧙", hp: 150, minDmg: 15, maxDmg: 25, special: "Serangan sihir kuat" },
       { level: 3, name: "Stone Golem", emoji: "🗿", hp: 200, minDmg: 10, maxDmg: 18, special: "Pertahanan super tinggi" },
       { level: 4, name: "Demon King", emoji: "👹", hp: 180, minDmg: 20, maxDmg: 30, special: "Serangan cepat & brutal" },
       { level: 5, name: "Phantom Ghost", emoji: "👻", hp: 140, minDmg: 18, maxDmg: 28, special: "Bisa menghindari serangan" },
-      { level: 6, name: "Ice Titan", emoji: "❄️", hp: 250, minDmg: 22, maxDmg: 32, special: "Kekuatan es yang membeku" },
+      { level: 6, name: "Ice Titan", emoji: "🧊", hp: 250, minDmg: 22, maxDmg: 32, special: "Kekuatan es yang membeku" },
       { level: 7, name: "Fire Phoenix", emoji: "🔥", hp: 220, minDmg: 25, maxDmg: 38, special: "Regenerasi HP berkala" },
-      { level: 8, name: "Shadow Beast", emoji: "🌑", hp: 280, minDmg: 28, maxDmg: 42, special: "Kekuatan kegelapan" },
+      { level: 8, name: "Shadow Beast", emoji: "🐺", hp: 280, minDmg: 28, maxDmg: 42, special: "Kekuatan kegelapan" },
       { level: 9, name: "Thunder God", emoji: "⚡", hp: 300, minDmg: 30, maxDmg: 45, special: "Petir super cepat" },
       { level: 10, name: "Final Boss", emoji: "💀", hp: 400, minDmg: 35, maxDmg: 50, special: "Penguasa semua kekuatan!" }
     ];
@@ -505,6 +692,7 @@
     function addBattleLog(message, type = 'normal') {
       const log = document.getElementById('battleLog');
       const entry = document.createElement('div');
+      entry.className = 'emoji';
       const timestamp = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
       
       let icon = '•';
@@ -646,9 +834,10 @@
       document.getElementById('mathAttackType').textContent = attackType;
       document.getElementById('difficultyLevel').textContent = `${difficulty} - Perkalian ${multipliers.join(', ')}`;
       document.getElementById('mathQuestion').textContent = `${currentQuestion.question} = ?`;
-      document.getElementById('mathAnswer').value = '';
-      document.getElementById('mathAnswer').focus();
       document.getElementById('mathFeedback').textContent = '';
+      
+      // Generate multiple choice options
+      generateChoices(currentQuestion.answer);
       
       timeLeft = 10;
       document.getElementById('mathTimer').textContent = `⏱️ ${timeLeft} detik`;
@@ -663,6 +852,106 @@
           handleWrongAnswer(damageRange);
         }
       }, 1000);
+    }
+    
+    function generateChoices(correctAnswer) {
+      const choices = [correctAnswer];
+      
+      // Generate 2 wrong answers
+      while (choices.length < 3) {
+        let wrongAnswer;
+        const variation = Math.floor(Math.random() * 3);
+        
+        if (variation === 0) {
+          // Add or subtract a small number
+          wrongAnswer = correctAnswer + (Math.floor(Math.random() * 10) - 5);
+        } else if (variation === 1) {
+          // Multiply by nearby number
+          wrongAnswer = Math.floor(correctAnswer * (0.7 + Math.random() * 0.6));
+        } else {
+          // Common mistake patterns
+          wrongAnswer = correctAnswer + (Math.floor(Math.random() * 20) - 10);
+        }
+        
+        if (wrongAnswer > 0 && wrongAnswer !== correctAnswer && !choices.includes(wrongAnswer)) {
+          choices.push(wrongAnswer);
+        }
+      }
+      
+      // Shuffle choices
+      for (let i = choices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [choices[i], choices[j]] = [choices[j], choices[i]];
+      }
+      
+      // Render choices
+      const choicesContainer = document.getElementById('mathChoices');
+      choicesContainer.innerHTML = '';
+      
+      choices.forEach(choice => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'choice-btn px-8 sm:px-12 py-8 sm:py-10 rounded-3xl text-5xl sm:text-6xl md:text-7xl font-black transition-all transform active:scale-95 hover:scale-105 shadow-2xl border-4';
+        button.style.borderColor = 'rgba(255,255,255,0.4)';
+        button.style.background = 'linear-gradient(135deg, rgba(108, 92, 231, 0.3), rgba(0, 184, 148, 0.3))';
+        button.style.boxShadow = '0 15px 50px rgba(0,0,0,0.4), inset 0 0 30px rgba(255,255,255,0.1)';
+        button.textContent = choice;
+        button.dataset.answer = choice;
+        
+        button.addEventListener('click', () => {
+          handleChoiceClick(parseInt(choice), correctAnswer);
+        });
+        
+        button.addEventListener('mouseenter', () => {
+          button.style.transform = 'scale(1.08)';
+          button.style.boxShadow = '0 20px 60px rgba(108, 92, 231, 0.6), inset 0 0 40px rgba(255,255,255,0.2)';
+        });
+        
+        button.addEventListener('mouseleave', () => {
+          button.style.transform = 'scale(1)';
+          button.style.boxShadow = '0 15px 50px rgba(0,0,0,0.4), inset 0 0 30px rgba(255,255,255,0.1)';
+        });
+        
+        choicesContainer.appendChild(button);
+      });
+    }
+    
+    function handleChoiceClick(selectedAnswer, correctAnswer) {
+      // Disable all choice buttons
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.style.cursor = 'not-allowed';
+      });
+      
+      if (selectedAnswer === correctAnswer) {
+        const skill = selectedPlayer.skills[currentSkillIndex];
+        
+        if (skill.heal) {
+          clearInterval(mathTimer);
+          const healAmount = Math.floor(Math.random() * (skill.heal[1] - skill.heal[0])) + skill.heal[0];
+          correctAnswers++;
+          currentStreak++;
+          totalScore += 15;
+          
+          const feedback = document.getElementById('mathFeedback');
+          feedback.textContent = '✅ BENAR! +15 poin';
+          feedback.style.color = '#00b894';
+          feedback.classList.add('correct-answer');
+          
+          setTimeout(() => {
+            hideMathModal();
+            executeHeal(healAmount);
+            feedback.classList.remove('correct-answer');
+          }, 1000);
+          
+          addBattleLog(`Jawaban benar! ${currentQuestion.question} = ${currentQuestion.answer}`, 'correct');
+        } else {
+          handleCorrectAnswer(skill.damage);
+        }
+      } else {
+        handleWrongAnswer([0, 0]);
+      }
     }
 
     function hideMathModal() {
@@ -694,9 +983,13 @@
       
       setTimeout(() => {
         hideMathModal();
-        executeAttack(totalDamage, currentStreak > 2);
         feedback.classList.remove('correct-answer');
-      }, 1000);
+        
+        // Tunggu sebentar setelah modal hilang, baru mulai serangan
+        setTimeout(() => {
+          executeAttack(totalDamage, currentStreak > 2);
+        }, 500);
+      }, 1200);
       
       addBattleLog(`Jawaban benar! ${currentQuestion.question} = ${currentQuestion.answer}`, 'correct');
     }
@@ -743,41 +1036,62 @@
       const playerChar = document.getElementById('playerCharacter');
       const enemyChar = document.getElementById('enemyCharacter');
       
+      // Status message untuk pemain
+      document.getElementById('statusText').textContent = isCritical ? '💥 CRITICAL HIT!' : '⚔️ Menyerang!';
+      
+      // Animasi pemain menyerang dulu
       playerChar.classList.add(isCritical ? 'critical-hit' : 'attack-slash');
-      enemyChar.classList.add('hit-shake');
       
-      showDamageNumber(document.getElementById('enemyDamageContainer'), damage, isCritical, false);
+      // Setelah 400ms, musuh terkena damage
+      setTimeout(() => {
+        enemyChar.classList.add('hit-shake');
+        showDamageNumber(document.getElementById('enemyDamageContainer'), damage, isCritical, false);
+        
+        addBattleLog(`${selectedPlayer.name} ${currentAttackType}! ${damage} damage!${isCritical ? ' CRITICAL STREAK!' : ''}`, isCritical ? 'critical' : 'normal');
+        
+        // Update health bar
+        updateBars();
+      }, 400);
       
-      addBattleLog(`${selectedPlayer.name} ${currentAttackType}! ${damage} damage!${isCritical ? ' CRITICAL STREAK!' : ''}`, isCritical ? 'critical' : 'normal');
-      
+      // Bersihkan animasi
       setTimeout(() => {
         playerChar.classList.remove('critical-hit', 'attack-slash');
         enemyChar.classList.remove('hit-shake');
-      }, 700);
-      
-      updateBars();
-      
-      if (!checkGameOver()) {
-        enemyTurn();
-      }
+        
+        // Check game over atau lanjut ke giliran musuh
+        if (!checkGameOver()) {
+          setTimeout(() => {
+            enemyTurn();
+          }, 800);
+        }
+      }, 1200);
     }
 
     function executeHeal(healAmount) {
-      playerHP = Math.min(playerMaxHP, playerHP + healAmount);
+      // Status message
+      document.getElementById('statusText').textContent = '💚 Healing...';
       
       const playerChar = document.getElementById('playerCharacter');
+      
+      // Animasi heal
       playerChar.classList.add('heal-pulse');
       
-      showDamageNumber(document.getElementById('playerDamageContainer'), healAmount, false, true);
-      
-      addBattleLog(`${selectedPlayer.name} sembuh sebanyak ${healAmount} HP!`, 'heal');
+      setTimeout(() => {
+        playerHP = Math.min(playerMaxHP, playerHP + healAmount);
+        showDamageNumber(document.getElementById('playerDamageContainer'), healAmount, false, true);
+        
+        addBattleLog(`${selectedPlayer.name} sembuh sebanyak ${healAmount} HP!`, 'heal');
+        updateBars();
+      }, 400);
       
       setTimeout(() => {
         playerChar.classList.remove('heal-pulse');
-      }, 800);
-      
-      updateBars();
-      enemyTurn();
+        
+        // Lanjut ke giliran musuh
+        setTimeout(() => {
+          enemyTurn();
+        }, 800);
+      }, 1200);
     }
 
     function enemyTurn() {
@@ -794,29 +1108,43 @@
         
         // Ghost has dodge chance
         if (enemy.level === 5 && Math.random() < 0.15) {
+          document.getElementById('statusText').textContent = '👻 Musuh menghindar!';
           addBattleLog(`${enemy.name} menghindari serangan balik!`);
+          
+          setTimeout(() => {
+            isPlayerTurn = true;
+            document.getElementById('statusText').textContent = '⚔️ Pilih serangan!';
+          }, 1500);
         } else {
-          playerHP = Math.max(0, playerHP - baseDamage);
-          
+          // Musuh menyerang dulu
+          document.getElementById('statusText').textContent = `💢 ${enemy.name} menyerang!`;
           enemyChar.classList.add('attack-slash');
-          playerChar.classList.add('hit-shake');
           
-          showDamageNumber(document.getElementById('playerDamageContainer'), baseDamage, false, false);
-          addBattleLog(`${enemy.name} menyerang! ${baseDamage} damage!`);
+          // Setelah 400ms, pemain terkena damage
+          setTimeout(() => {
+            playerHP = Math.max(0, playerHP - baseDamage);
+            playerChar.classList.add('hit-shake');
+            
+            showDamageNumber(document.getElementById('playerDamageContainer'), baseDamage, false, false);
+            addBattleLog(`${enemy.name} menyerang! ${baseDamage} damage!`);
+            
+            updateBars();
+          }, 400);
           
+          // Bersihkan animasi
           setTimeout(() => {
             enemyChar.classList.remove('attack-slash');
             playerChar.classList.remove('hit-shake');
-          }, 600);
+            
+            if (!checkGameOver()) {
+              setTimeout(() => {
+                isPlayerTurn = true;
+                document.getElementById('statusText').textContent = '⚔️ Pilih serangan!';
+              }, 600);
+            }
+          }, 1200);
         }
-        
-        updateBars();
-        
-        if (!checkGameOver()) {
-          isPlayerTurn = true;
-          document.getElementById('statusText').textContent = '⚔️ Pilih serangan!';
-        }
-      }, 1500);
+      }, 800);
     }
 
     // Character Selection Handlers
@@ -971,42 +1299,6 @@
       showMathModal(skill.name, skill.multipliers, [0, 0], skill.difficulty);
     });
 
-    document.getElementById('mathForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const userAnswer = parseInt(document.getElementById('mathAnswer').value);
-      
-      if (isNaN(userAnswer)) return;
-      
-      if (userAnswer === currentQuestion.answer) {
-        const skill = selectedPlayer.skills[currentSkillIndex];
-        
-        if (skill.heal) {
-          clearInterval(mathTimer);
-          const healAmount = Math.floor(Math.random() * (skill.heal[1] - skill.heal[0])) + skill.heal[0];
-          correctAnswers++;
-          currentStreak++;
-          totalScore += 15;
-          
-          const feedback = document.getElementById('mathFeedback');
-          feedback.textContent = '✅ BENAR! +15 poin';
-          feedback.style.color = '#00b894';
-          feedback.classList.add('correct-answer');
-          
-          setTimeout(() => {
-            hideMathModal();
-            executeHeal(healAmount);
-            feedback.classList.remove('correct-answer');
-          }, 1000);
-          
-          addBattleLog(`Jawaban benar! ${currentQuestion.question} = ${currentQuestion.answer}`, 'correct');
-        } else {
-          handleCorrectAnswer(skill.damage);
-        }
-      } else {
-        handleWrongAnswer([0, 0]);
-      }
-    });
-
     document.getElementById('skipBtn').addEventListener('click', () => {
       handleWrongAnswer([0, 0]);
     });
@@ -1041,13 +1333,19 @@
       playerHealthBar.style.background = `linear-gradient(90deg, ${primaryColor}, ${secondaryColor})`;
       enemyHealthBar.style.background = `linear-gradient(90deg, ${primaryColor}, ${secondaryColor})`;
       
-      const buttons = ['skill1Btn', 'skill2Btn', 'skill3Btn', 'healBtn', 'submitAnswerBtn', 'restartBtn', 'startBattleBtn', 'nextLevelBtn'];
+      const buttons = ['skill1Btn', 'skill2Btn', 'skill3Btn', 'healBtn', 'restartBtn', 'startBattleBtn', 'nextLevelBtn'];
       buttons.forEach((btnId) => {
         const btn = document.getElementById(btnId);
         if (btn) {
           btn.style.background = `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`;
           btn.style.color = textColor;
         }
+      });
+      
+      // Style choice buttons dynamically
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryColor}, ${secondaryColor})`;
+        btn.style.color = textColor;
       });
       
       const skipBtn = document.getElementById('skipBtn');
@@ -1059,11 +1357,6 @@
       clearBtn.style.color = textColor;
       backBtn.style.background = surfaceColor;
       backBtn.style.color = textColor;
-      
-      const mathAnswer = document.getElementById('mathAnswer');
-      mathAnswer.style.background = surfaceColor;
-      mathAnswer.style.color = textColor;
-      mathAnswer.style.borderColor = primaryColor;
     }
 
     function mapToCapabilities(config) {
@@ -1131,5 +1424,5 @@
       onConfigChange(defaultConfig);
     });
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b0aa2f0e4ab3bdd',t:'MTc2NjE4NjQ4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b1cc971c0abff83',t:'MTc2NjM3NjgwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
